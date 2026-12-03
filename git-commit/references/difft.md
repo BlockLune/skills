@@ -29,5 +29,5 @@ Each file is labelled `path --- 1/2 --- <language>`, with the old and new line n
 ## Gotchas
 
 - Language detection can miss: the output then falls back to a byte diff, correctly but without structural alignment. `difft --list-languages` shows what is supported.
-- An exported `GIT_EXTERNAL_DIFF` reaches every `git diff` in the shell. `git-hunk scan` and `gitleaks` both pass `--no-ext-diff`, so they ignore it, but per-command assignment keeps the blast radius at one call.
+- An exported `GIT_EXTERNAL_DIFF` reaches every `git diff` in the shell. `git-stage-runs` and `gitleaks` both pass `--no-ext-diff`, so they ignore it, but per-command assignment keeps the blast radius at one call.
 - `difft --check-only` answers "did anything change" faster than rendering the diff; use it in loops, not before writing a description.

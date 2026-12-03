@@ -16,10 +16,10 @@ Rules:
 
 Tools:
 
-Probe each with `command -v <tool>`. Read its reference before the first use; when the tool is missing, take the install line from that reference, report it once, and continue without the tool.
+Read each tool's reference before its first use. Probe the installed ones with `command -v <tool>`; when one is missing, take the install line from its reference, report it once, and continue without it.
 
 | Tool | Use it for | Reference |
 | --- | --- | --- |
-| `git-hunk` | splitting one file's changes across commits | [git-hunk.md](references/git-hunk.md) |
+| `scripts/git-stage-runs` (bundled) | splitting one file's changes across commits | [git-stage-runs.md](references/git-stage-runs.md) |
 | `difft` | reading the diff before writing the description | [difft.md](references/difft.md) |
 | `gitleaks` | blocking secrets before the commit exists | [gitleaks.md](references/gitleaks.md) |
