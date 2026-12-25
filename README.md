@@ -15,7 +15,7 @@ npx skills add BlockLune/skills
 | 载体 | 触发方式 | 适用范围 |
 | --- | --- | --- |
 | `AGENTS.md` | 每轮常驻 | 清理过程旁白与文档自指、开头答题（BLUF）、断言附依据与未完成项单列、简明语言与限定词保留、日常代码注释、按需 skill 分流 |
-| [plain-language](plain-language/SKILL.md) | 半自动（常驻规则点名、按 `description` 触发或手动调用） | 正式文档写作（报告、设计方案、README、PR 描述）、中英文改写润色、清理套话、Markdown 版式与工具检查 |
+| [plain-language](plain-language/SKILL.md) | 半自动（常驻规则点名、按 `description` 触发或手动调用） | 正式文档写作（报告、设计方案、README、PR 描述）、按最终态写作（防止上下文泄漏）、中英文改写润色、清理套话、Markdown 版式与工具检查 |
 | [communication-helper](communication-helper/SKILL.md) | 手动（`disable-model-invocation: true`） | 面向领导、客户、同事的邮件、即时消息与工作汇报语气适配 |
 | [git-commit](git-commit/SKILL.md) | 半自动（按 `description` 触发或手动调用） | Commit 描述结构（先写问题背景与影响，再写修改原因）与提交纪律 |
 | [no-comments](no-comments/SKILL.md) | 手动（`disable-model-invocation: true`） | 清理冗余与历史注释，将内部约束编码为类型、断言、测试或 lint |
@@ -25,7 +25,7 @@ npx skills add BlockLune/skills
 ```markdown
 ## 输出质量
 
-- 直接给结论，写完即停，同一事实只说一次；不写寒暄、动作预告、结尾客套和文本自指。
+- 直接给结论，写完即停，同一事实只说一次；不写寒暄、动作预告、结尾客套和文本自指，不把对话里的被删方案和写作计划带进成品。
 - 保留事实、数字、前置条件与限定词；断言附路径或命令输出，单列未完成与未验证项。
 - 注释只写代码无法表达的意图、外部约束和陷阱。
 - 写正式文档或润色文本时调用 `plain-language`。
@@ -46,3 +46,5 @@ npx skills add BlockLune/skills
 - [The One Weird Git Trick That Makes Coding Agents More Effect-ive | Effect Documentation](https://effect.website/blog/the-one-weird-git-trick-that-makes-coding-agents-more-effect-ive/)
 - <https://x.com/jakevin7/status/2112244985156481059>
 - <https://x.com/vista8/status/2107887033947660597>
+- [Writer-Based Prose: A Cognitive Basis for Problems in Writing (Linda Flower, 1979)](https://atgender.eu/wp-content/uploads/sites/207/2022/03/Linda_1979.pdf)
+- [Your Agent Doesn't Know What's Internal: Context Leakage in AI Workflows (Javier Aguilar, 2026)](https://www.javieraguilar.ai/en/blog/internal-context-leakage/)

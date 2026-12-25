@@ -32,6 +32,15 @@
 - Cut throat-clearing and sign-offs (`Here's the thing:`, `Let's dive in`, `It is important to note that`, `That is the real win.`, `Let that sink in.`).
 - Cut trailing participial hype (`, highlighting / underscoring / showcasing...`); use `to <verb>` or a separate sentence stating the concrete effect.
 
+## Final-state writing (prevent context leakage)
+
+Context leakage is information that exists only in the working conversation and enters the deliverable. Visible traces of that information, such as revision notes and writing-plan narration, are process residue.
+
+- Present only the final state. Abandoned options, revision instructions and their reasons, the writing plan ("First I will... then..."), internal codenames, and references to things the reader never saw stay out of the deliverable.
+- Write as if the final scope had always been the only scope. After dropping an option, renumber sections and lists and check that pronouns, cross-references, and transitions do not point to the removed structure.
+- Read as a reader who never joined the conversation. Any sentence that requires that context is a leak. Delete it or rewrite it to stand on the text alone.
+- When the change, tradeoff, or investigation is the subject (changelog, decision record, postmortem, the "why" in a PR description), that history is content and belongs in the text.
+
 ## Examples
 
 | Before | After |
@@ -39,3 +48,8 @@
 | In this section, we'll discuss auth. It's worth noting that the table below compares three options. | Use Option A (short-lived JWT + refresh token). |
 | The new retry policy — introduced after last week's outage — batches writes every 50 ms; it also caps backoff at 30 s, underscoring scalable design. | The retry policy batches writes every 50 ms to reduce disk I/O and caps backoff at 30 s. We added this policy after last week's outage. |
 | Configuration of the proto import ratchet budget script parameters is performed via budget.json. Note that it's important to remember that running with --write, which updates the committed budget to reflect the current count, should only be done when lowering it. If exceeded, CI fails. | `budget.mjs` reads the committed budget from `budget.json` and counts the files that import protos. If the count exceeds the budget, CI fails. Run `budget.mjs --write` only to lower the budget. |
+| The report originally covered options A, B, and C. Option A has been removed, so this report covers only B and C. | This report evaluates options B and C. |
+| In this section I first describe the current state, then analyze the causes, and finally propose recommendations. | (Start directly with the current state, then the causes and recommendations.) |
+| As requested, the negative headline was removed and the CAPTCHA section was cut. | (Delete the sentence. The revised text carries the result.) |
+| Per item 3.2 in the feedback log, team F-12 will deliver this on Friday. | The delivery team will ship this on Friday. |
+| This release removes the legacy export endpoint and adds the v2 endpoint. | (Keep it in the changelog or PR description: the change itself is the subject.) |
